@@ -49,7 +49,7 @@ def _jsonable(value):
     return str(value)
 
 
-def paddleocr_pages(images, *, lang='ch', device=None, min_score=0.50, progress=None) -> tuple[list[OCRPage],dict]:
+def paddleocr_pages(images, *, lang='ch', device=None, min_score=0.50, progress=None, engine=None) -> tuple[list[OCRPage],dict]:
     """Run PaddleOCR 3.x over raster pages; retain boxes and line confidence."""
     if not isinstance(min_score,(int,float)) or isinstance(min_score,bool) or not 0<=min_score<=1:
         raise ValueError('min_score must be in [0,1]')
@@ -61,7 +61,7 @@ def paddleocr_pages(images, *, lang='ch', device=None, min_score=0.50, progress=
         raise RuntimeError('PaddleOCR backend is not installed') from exc
     kwargs={'use_doc_orientation_classify':False,'use_doc_unwarping':False,'use_textline_orientation':True,'lang':lang}
     if device:kwargs['device']=device
-    engine=PaddleOCR(**kwargs)
+    if engine is None:engine=PaddleOCR(**kwargs)
     pages=[];raw_results=[]
     import numpy as np
     import pymupdf

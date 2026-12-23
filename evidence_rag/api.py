@@ -555,6 +555,7 @@ def safe_pipeline_error(exc,phase):
 
 class IngestRequest(BaseModel):
     filename: str = Field(min_length=1,max_length=200)
+    pdf_mode: Literal['auto','native','fallback','dual'] = 'auto'
     profile: Literal['general','legal'] | None = None
     manifest: dict
     idempotency_key: str = Field(min_length=8,max_length=128,pattern=r'^[A-Za-z0-9_-]+$')
@@ -566,7 +567,7 @@ def admin(user):
 def ingest_job(body: IngestRequest,request: Request,user=Depends(identity)):
     import hashlib
     from pathlib import Path
-    import pymupdf
+    from .ingest import parse_documents, legal_pdf_pages, pdf_receipt
     from .catalog import PARSER_VERSION
     admin(user)
     root=setting('INGEST_DIR')
@@ -586,21 +587,21 @@ def ingest_job(body: IngestRequest,request: Request,user=Depends(identity)):
     if len(raw)>50_000_000: raise HTTPException(413,'source too large')
     profile=body.profile or getattr(request.app.state,'default_profile','general')
     manifest={**body.manifest,'source_sha256':hashlib.sha256(raw).hexdigest(),'verification_state':'pending' if profile=='legal' else 'provided'}
+    provenance={}
     try:
         if profile=='legal':
             if path.suffix.lower()!='.pdf': raise ValueError('legal profile requires PDF')
             manifest['parser_version']=PARSER_VERSION
-            with pymupdf.open(stream=raw,filetype='pdf') as pdf: pages=[p.get_text() for p in pdf]
+            pages=legal_pdf_pages(raw,body.pdf_mode,provenance)
         else:
-            from .ingest import load_documents
-            documents, provenance=load_documents(path)
-            manifest.update(provenance)
+            documents, provenance=parse_documents(raw,path,pdf_mode=body.pdf_mode)
+        manifest.update(provenance)
         cat=Catalog(request.app.state.catalog.path)
         try:
             result=cat.stage(pages,manifest,idem=body.idempotency_key) if profile=='legal' else cat.stage_documents(documents,manifest,idem=body.idempotency_key)
         finally: cat.db.close()
     except (ValueError,KeyError) as exc: raise HTTPException(422,str(exc)) from exc
-    return {'job_id':result['job_id'],'revision':result['revision'],'state':result['state']}
+    return {'job_id':result['job_id'],'revision':result['revision'],'state':result['state'],**pdf_receipt(provenance)}
 
 @app.get('/api/v2/ingest-jobs/{job_id}')
 def get_job(job_id: str,request: Request,user=Depends(identity)):

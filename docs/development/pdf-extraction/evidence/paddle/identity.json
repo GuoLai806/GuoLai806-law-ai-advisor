@@ -1,0 +1,17 @@
+{
+  "machine": "arm64",
+  "system": "Darwin",
+  "python": "3.12.13",
+  "omp": "1",
+  "versions": {
+    "paddlepaddle": "3.3.1",
+    "paddleocr": "3.7.0",
+    "PyMuPDF": "2.1"
+  },
+  "sha256": {
+    "benchmarks/pdf_extraction.py": "9edd43f4a532819bb951234f0b3d069293fbb59295749487e3d04dc7b068821f",
+    "evidence_rag/pdf_extract.py": "e4dc59b328e9136408f79c87440d73f942de3f4cf0e69ebf339791ca1bab710f",
+    "evidence_rag/ocr.py": "bd9c6443aa8383f88a8f774c8921ce45f2a6033507686ffc882d4ec9d7dc1475",
+    "main-system/中华人民共和国民法典 - 中华人民共和国最高人民法院.pdf": "4cef5e4a1e5f82c5a52e949093ba0cfec4f7290e78d04d837c292e2a62c4065e"
+  }
+}
