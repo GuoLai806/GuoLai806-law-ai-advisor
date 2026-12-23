@@ -1,0 +1,204 @@
+{
+  "revisions": {
+    "base": "6e86fe6 + local modifications",
+    "module_sha256": {
+      "api": "a1f05421d0df051a0fa2f4a1aaa055956cd37fd9a4e8119587d0da2fd892788c",
+      "cli": "f26d4d063afa7cd81aae3080d91a4def9d76b903b31478b4b082fb49eaf3457c",
+      "ingest": "e221bca604e8dbbb32a09b7a64b6caa1aa93f66d62f7d9aa7668b780abcb698a",
+      "pdf_extract": "e4dc59b328e9136408f79c87440d73f942de3f4cf0e69ebf339791ca1bab710f",
+      "ocr": "bd9c6443aa8383f88a8f774c8921ce45f2a6033507686ffc882d4ec9d7dc1475"
+    },
+    "module_sha256_scope": "General CLI and HTTP receipts before the OCR-only legal heading repair. Per-attempt legal code hashes below.",
+    "legal_after_sha256": {
+      "ingest": "e20a3d4aae08ee3f7434dec362747073807258e691872cec4390f5384c941766",
+      "api": "c27cc6f007440a1aecb3ad20f984e1582a2d381e6e52ea0b7992903a0554b5ae",
+      "cli": "4f373c7eb7ee48600f5da0fbba504996197da1fb1e63227ac23d95dba2e597d6",
+      "pdf_extract": "e4dc59b328e9136408f79c87440d73f942de3f4cf0e69ebf339791ca1bab710f"
+    }
+  },
+  "scope": "Preinstalled local Python 3.12 env, synthetic text only. CLI, FastAPI TestClient in-process, no listening socket. SQLite search; no generation, no OpenViking.",
+  "versions": {
+    "pymupdf": "2.1",
+    "fastapi": "0.162.4",
+    "paddlepaddle": "3.3.1",
+    "paddleocr": "3.7.0"
+  },
+  "input_sha256": {
+    "input": "a3cafef5d20e90ce03c9235f696deb0ac92e2dcb95b625f97427a21f932205b5",
+    "scan": "715ac184eec323a589d0e7b99edfbebdfe8439f2066b4a94367a6bf43aa50645"
+  },
+  "simulated_conflict": {
+    "job": {
+      "job_id": "job_3690c1f5f2e2487b83a0c8d75fbd13f8",
+      "revision": "corpus_ed1d004a67c341ccbda8149dad262e8b",
+      "state": "indexed"
+    },
+    "active": null,
+    "raw_report": {
+      "mode": "dual",
+      "ocr_pages": [
+        1
+      ],
+      "page_count": 1,
+      "pages": [
+        {
+          "added_lines": 0,
+          "page": 1,
+          "source": "native"
+        }
+      ],
+      "review": [
+        {
+          "native_text": "费用八百",
+          "ocr_text": "费用八十",
+          "page": 1,
+          "reason": "text_conflict"
+        }
+      ],
+      "warnings": []
+    },
+    "text": "费用八百\n"
+  },
+  "cli": {
+    "import": {
+      "job_id": "job_578fdf99ae714056859cd7bf63fd46c1",
+      "idem": "493100eff18500530953686eda4b8e84cae4cb887284b00fd226d86c2b195243",
+      "revision": "v1",
+      "state": "indexed",
+      "error": null,
+      "pdf_extraction": {
+        "mode": "auto",
+        "page_count": 1,
+        "ocr_pages": [
+          1
+        ],
+        "supplemented_pages": [
+          1
+        ],
+        "review_pages": [],
+        "warnings": []
+      }
+    },
+    "activate": {
+      "active": "v1"
+    },
+    "reopened": {
+      "revision": "v1",
+      "text": "设备报修指南\n电脑故障请联系维修中心。\n报修分机为八一二三。\n第十二页\n",
+      "locator": {
+        "kind": "pdf",
+        "pages": [
+          1
+        ],
+        "char_start": 0,
+        "char_end": 36
+      }
+    }
+  },
+  "http": {
+    "import": {
+      "job_id": "job_fec42fc4726649fd851c4fcbf5672a51",
+      "revision": "corpus_dbae3432da06437186212f1be44be2b0",
+      "state": "indexed",
+      "pdf_extraction": {
+        "mode": "auto",
+        "page_count": 1,
+        "ocr_pages": [
+          1
+        ],
+        "supplemented_pages": [
+          1
+        ],
+        "review_pages": [],
+        "warnings": []
+      }
+    },
+    "status": 202,
+    "query": "设备报修指南",
+    "explore_status": 200,
+    "excerpt": "设备报修指南\n电脑故障请联系维修中心。\n报修分机为八一二三。\n第十二页\n",
+    "reopened": {
+      "revision": "corpus_dbae3432da06437186212f1be44be2b0",
+      "text": "设备报修指南\n电脑故障请联系维修中心。\n报修分机为八一二三。\n第十二页\n",
+      "locator": {
+        "kind": "pdf",
+        "pages": [
+          1
+        ],
+        "char_start": 0,
+        "char_end": 36
+      }
+    }
+  },
+  "legal_scan_attempts": [
+    {
+      "import": {
+        "detail": "no article headings found"
+      },
+      "status": 422,
+      "code_sha256": {
+        "ingest": "e221bca604e8dbbb32a09b7a64b6caa1aa93f66d62f7d9aa7668b780abcb698a",
+        "api": "a1f05421d0df051a0fa2f4a1aaa055956cd37fd9a4e8119587d0da2fd892788c",
+        "cli": "f26d4d063afa7cd81aae3080d91a4def9d76b903b31478b4b082fb49eaf3457c",
+        "pdf_extract": "e4dc59b328e9136408f79c87440d73f942de3f4cf0e69ebf339791ca1bab710f"
+      },
+      "source_ocr": [
+        "第一条\n设备维修申请由本人提交。\n第二条\n原件交给维修中心。"
+      ]
+    },
+    {
+      "import": {
+        "job_id": "job_f099f41dc3054a358aa705ae0aa29e22",
+        "revision": "law_fb9cb2321e3f437cbc5f64e684cc53f7",
+        "state": "indexed",
+        "pdf_extraction": {
+          "mode": "auto",
+          "page_count": 1,
+          "ocr_pages": [
+            1
+          ],
+          "supplemented_pages": [
+            1
+          ],
+          "review_pages": [],
+          "warnings": []
+        }
+      },
+      "status": 202,
+      "code_sha256": {
+        "ingest": "e20a3d4aae08ee3f7434dec362747073807258e691872cec4390f5384c941766",
+        "api": "c27cc6f007440a1aecb3ad20f984e1582a2d381e6e52ea0b7992903a0554b5ae",
+        "cli": "4f373c7eb7ee48600f5da0fbba504996197da1fb1e63227ac23d95dba2e597d6",
+        "pdf_extract": "e4dc59b328e9136408f79c87440d73f942de3f4cf0e69ebf339791ca1bab710f"
+      },
+      "source_ocr": [
+        "第一条\n设备维修申请由本人提交。\n第二条\n原件交给维修中心。"
+      ],
+      "records": [
+        [
+          "第一条",
+          "第一条 设备维修申请由本人提交。"
+        ],
+        [
+          "第二条",
+          "第二条 原件交给维修中心。"
+        ]
+      ],
+      "verification_state": "pending"
+    }
+  ],
+  "test_results": {
+    "preexisting_tests": 106,
+    "pdf_import_final": 5,
+    "regression_files": [
+      "test_general.py",
+      "test_ocr.py",
+      "test_final_integrity.py",
+      "test_core.py",
+      "test_legal_source.py",
+      "test_legal_versions.py",
+      "test_public_entry.py"
+    ],
+    "note": "106 existing tests passed before the legal-only fix; 5 import tests passed after it. Conflict, missing weights and fallback in tests use stubs."
+  }
+}
